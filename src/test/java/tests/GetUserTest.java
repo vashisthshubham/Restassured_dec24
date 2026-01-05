@@ -1,34 +1,31 @@
 package tests;
 
+import base.BaseTest;
 import org.testng.annotations.Test;
+import utils.Authutil;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
-public class GetUserTest extends base.BaseTest{
+public class GetUserTest extends BaseTest {
 
     @Test
-    public void validateresponse()
-    {
+    public void validateResponse() {
+
+        String token = Authutil.getToken();
+
         given()
+                .spec(requestSpec)
+                .header("Authorization", "Bearer " + token)
                 .when()
-                    .get("/users/1")
+                .get("/api/users/2")
                 .then()
-
-                //status code validation
-                    .statusCode(200)
-
-                //header validation
-                    .header("Content-Type", containsString("application/json"))
-
-                //json body validation
-                    .body("id", equalTo(1))
-                .body("data.first_name", equalTo("Jannet"))
-                .body("data.email", containsString("@reqres.in"))
-
-                //logging
-                .log().all();
-
+                .statusCode(200)
+                // header validation
+                .header("Content-Type", containsString("application/json"))
+                // body validation
+                .body("data.id", equalTo(2))
+                .body("data.first_name", equalTo("Janet"))
+                .body("data.email", containsString("@reqres.in"));
     }
 }
-

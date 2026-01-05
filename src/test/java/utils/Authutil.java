@@ -1,22 +1,14 @@
 package utils;
 
-import io.restassured.specification.RequestSpecification;
-
-import static io.restassured.RestAssured.given;
-
 public class Authutil {
 
-    //Basic authentication
-    public static RequestSpecification basicAuth(String username, String password)
-    {
-        return given().auth().preemptive().basic(username,password);
+    private static String token;
+
+    public static void setToken(String tokenValue) {
+        token = tokenValue;
     }
 
-    // Bearer Token
-    public static RequestSpecification bearerToken(String token)
-    {
-        return given().auth().oauth2(token);
+    public static String getToken() {
+        return token;
     }
-
-
 }

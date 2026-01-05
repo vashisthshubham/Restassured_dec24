@@ -25,7 +25,7 @@ public class Specbuilder
                 .expectBody("id", equalTo(1))
                 .expectHeader("Content-Type", containsString("application/json"))
                 .build();
-    }
 
+    }
 
 }
